@@ -362,23 +362,23 @@ export async function pollFalQueue(endpoint, requestId, options = {}) {
       throw new Error(`FAL status failed (${statusResponse.status}).`);
     }
 
+    const completed = statusBody.status === "COMPLETED";
+    const failed = completed && Boolean(statusBody.error);
     const statusPatch = {
       endpoint,
       request_id: requestId,
-      status: statusBody.status || "UNKNOWN",
+      status: failed ? "failed" : statusBody.status || "UNKNOWN",
       checked_at: new Date().toISOString(),
       queue_status: sanitizeForMetadata(statusBody)
     };
     await updateMetadata(metadataPath, statusPatch);
     if (onStatus) await onStatus(statusPatch);
 
-    if (statusBody.status === "COMPLETED") {
-      if (statusBody.error) {
-        const message = typeof statusBody.error === "string" ? `: ${statusBody.error}` : "";
-        throw new Error(`FAL request failed${message}.`);
-      }
-      break;
+    if (failed) {
+      const message = typeof statusBody.error === "string" ? `: ${statusBody.error}` : "";
+      throw new Error(`FAL request failed${message}.`);
     }
+    if (completed) break;
 
     await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
   }
