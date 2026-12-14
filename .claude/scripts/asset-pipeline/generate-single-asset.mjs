@@ -53,6 +53,7 @@ const GENERATED_OBJECT_FIELDS = new Set(["status"]);
 export const DEFAULT_3D_PROVIDER = HUNYUAN_3D_PROVIDER;
 const MODEL_PROVIDER_ALIASES = new Map([
   ["meshy", MESHY_3D_PROVIDER],
+  ["meshy/v7.5/image-to-3d", MESHY_3D_PROVIDER],
   ["fal-ai/meshy/v6/image-to-3d", MESHY_3D_PROVIDER],
   ["hunyuan", HUNYUAN_3D_PROVIDER],
   ["hunyuan-3d", HUNYUAN_3D_PROVIDER],

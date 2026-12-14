@@ -2,7 +2,7 @@
 import { one, parseArgs } from "./fal-queue.mjs";
 import { runFalImageTo3DProvider } from "./fal-3d-provider.mjs";
 
-export const MESHY_3D_ENDPOINT = "fal-ai/meshy/v6/image-to-3d";
+export const MESHY_3D_ENDPOINT = "meshy/v7.5/image-to-3d";
 export const MESHY_3D_PROVIDER = "meshy";
 export const DEFAULT_MESHY_TOPOLOGY = "triangle";
 export const DEFAULT_MESHY_TARGET_POLYCOUNT = 30000;
